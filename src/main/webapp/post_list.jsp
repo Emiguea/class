@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
     pageContext.setAttribute("pageTitle", "课程讨论");
     pageContext.setAttribute("activeNav", "post");
@@ -13,7 +14,9 @@
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/dashboard">仪表盘</a></li>
                     <li class="breadcrumb-item active">
-                        <c:if test="${not empty course}">${course.name} - </c:if>
+                        <c:if test="${not empty course}">
+                            <c:out value="${course.name}" escapeXml="true" /> - 
+                        </c:if>
                         讨论区
                     </li>
                 </ol>
@@ -33,7 +36,7 @@
 
 <c:if test="${requestScope.error != null}">
     <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        ${requestScope.error}
+        <c:out value="${requestScope.error}" escapeXml="true" />
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 </c:if>
@@ -42,7 +45,9 @@
     <div class="card-header bg-white">
         <h5 class="mb-0">
             <i class="bi bi-chat-square-text me-2"></i>
-            <c:if test="${not empty course}">${course.name} - </c:if>
+            <c:if test="${not empty course}">
+                <c:out value="${course.name}" escapeXml="true" /> - 
+            </c:if>
             讨论帖列表
         </h5>
     </div>
@@ -73,7 +78,7 @@
                                     <h5 class="mb-0 me-2">
                                         <a href="${pageContext.request.contextPath}/post?action=view&id=${post.id}" 
                                            class="text-decoration-none">
-                                            ${post.title}
+                                            <c:out value="${post.title}" escapeXml="true" />
                                         </a>
                                     </h5>
                                     <c:if test="${post.isBlocked}">
@@ -81,20 +86,25 @@
                                     </c:if>
                                 </div>
                                 <div class="text-muted small mb-2">
-                                    <i class="bi bi-person me-1"></i>${post.authorName}
+                                    <i class="bi bi-person me-1"></i>
+                                    <c:out value="${post.authorName}" escapeXml="true" />
                                     <c:if test="${not empty post.courseName}">
                                         &nbsp;&middot;&nbsp;
-                                        <i class="bi bi-book me-1"></i>${post.courseName}
+                                        <i class="bi bi-book me-1"></i>
+                                        <c:out value="${post.courseName}" escapeXml="true" />
                                     </c:if>
                                     &nbsp;&middot;&nbsp;
-                                    <i class="bi bi-clock me-1"></i>${post.createdAt}
+                                    <i class="bi bi-clock me-1"></i>
+                                    <c:if test="${not empty post.createdAt}">
+                                        <fmt:formatDate value="${post.createdAt}" pattern="yyyy-MM-dd HH:mm" />
+                                    </c:if>
                                 </div>
                                 <p class="mb-2 text-truncate" style="max-height: 3em;">
                                     <c:if test="${post.isBlocked}">
                                         <span class="text-muted">该帖子已被屏蔽</span>
                                     </c:if>
                                     <c:if test="${!post.isBlocked}">
-                                        ${post.content}
+                                        <c:out value="${post.content}" escapeXml="true" />
                                     </c:if>
                                 </p>
                                 <div class="d-flex align-items-center">

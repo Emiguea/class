@@ -1,5 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
     pageContext.setAttribute("pageTitle", "消息详情");
     pageContext.setAttribute("activeNav", "message");
@@ -24,7 +26,7 @@
     <div class="col-md-10">
         <div class="card">
             <div class="card-header bg-white d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">${message.subject}</h5>
+                <h5 class="mb-0"><c:out value="${message.subject}" escapeXml="true" /></h5>
                 <div>
                     <a href="${pageContext.request.contextPath}/message?action=compose&replyTo=${message.id}" 
                        class="btn btn-sm btn-outline-primary">
@@ -37,13 +39,13 @@
                     <div class="col-md-6">
                         <div class="text-muted small mb-1">发件人</div>
                         <div class="fw-bold">
-                            <i class="bi bi-person me-1"></i>${message.senderName}
+                            <i class="bi bi-person me-1"></i><c:out value="${message.senderName}" escapeXml="true" />
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="text-muted small mb-1">收件人</div>
                         <div class="fw-bold">
-                            <i class="bi bi-person me-1"></i>${message.receiverName}
+                            <i class="bi bi-person me-1"></i><c:out value="${message.receiverName}" escapeXml="true" />
                         </div>
                     </div>
                 </div>
@@ -51,14 +53,17 @@
                     <div class="col-md-12">
                         <div class="text-muted small mb-1">发送时间</div>
                         <div class="fw-bold">
-                            <i class="bi bi-clock me-1"></i>${message.createdAt}
+                            <i class="bi bi-clock me-1"></i>
+                            <c:if test="${not empty message.createdAt}">
+                                <fmt:formatDate value="${message.createdAt}" pattern="yyyy-MM-dd HH:mm" />
+                            </c:if>
                         </div>
                     </div>
                 </div>
                 <div>
                     <div class="text-muted small mb-2">消息内容</div>
                     <div class="p-3 bg-light rounded">
-                        ${message.content}
+                        <c:out value="${message.content}" escapeXml="true" />
                     </div>
                 </div>
             </div>

@@ -27,6 +27,30 @@ public class ResourceServlet extends HttpServlet {
     private CourseDAO courseDAO;
     private String uploadPath;
     
+    private static final long MAX_FILE_SIZE = 50 * 1024 * 1024;
+    private static final String[] ALLOWED_EXTENSIONS = {
+        ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx",
+        ".txt", ".zip", ".rar", ".7z",
+        ".jpg", ".jpeg", ".png", ".gif", ".bmp"
+    };
+    private static final String[] ALLOWED_MIME_TYPES = {
+        "application/pdf",
+        "application/msword",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/vnd.ms-excel",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/vnd.ms-powerpoint",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "text/plain",
+        "application/zip",
+        "application/x-rar-compressed",
+        "application/x-7z-compressed",
+        "image/jpeg",
+        "image/png",
+        "image/gif",
+        "image/bmp"
+    };
+    
     @Override
     public void init() {
         resourceDAO = new ResourceDAO();
@@ -96,6 +120,33 @@ public class ResourceServlet extends HttpServlet {
             return;
         }
         
+        if (filePart.getSize() > MAX_FILE_SIZE) {
+            request.setAttribute("error", "文件大小超过限制（最大50MB）");
+            showUploadForm(request, response);
+            return;
+        }
+        
+        String originalFileName = getFileName(filePart);
+        if (!isValidFileName(originalFileName)) {
+            request.setAttribute("error", "文件名包含非法字符");
+            showUploadForm(request, response);
+            return;
+        }
+        
+        String fileExtension = getFileExtension(originalFileName);
+        if (!isAllowedExtension(fileExtension)) {
+            request.setAttribute("error", "不支持的文件类型。支持的类型：PDF、Word、Excel、PPT、图片、压缩包、文本文件");
+            showUploadForm(request, response);
+            return;
+        }
+        
+        String contentType = filePart.getContentType();
+        if (contentType != null && !isAllowedMimeType(contentType)) {
+            request.setAttribute("error", "不支持的文件MIME类型");
+            showUploadForm(request, response);
+            return;
+        }
+        
         try {
             Integer courseId = Integer.parseInt(courseIdParam);
             Course course = courseDAO.findById(courseId);
@@ -105,14 +156,7 @@ public class ResourceServlet extends HttpServlet {
                 return;
             }
             
-            String originalFileName = getFileName(filePart);
-            String fileExtension = "";
-            int lastDotIndex = originalFileName.lastIndexOf('.');
-            if (lastDotIndex > 0) {
-                fileExtension = originalFileName.substring(lastDotIndex);
-            }
             String storedFileName = UUID.randomUUID().toString() + fileExtension;
-            
             String filePath = uploadPath + File.separator + storedFileName;
             filePart.write(filePath);
             
@@ -138,6 +182,55 @@ public class ResourceServlet extends HttpServlet {
         } catch (NumberFormatException e) {
             response.sendRedirect(request.getContextPath() + "/dashboard");
         }
+    }
+    
+    private String getFileExtension(String fileName) {
+        if (fileName == null || fileName.isEmpty()) {
+            return "";
+        }
+        int lastDotIndex = fileName.lastIndexOf('.');
+        if (lastDotIndex > 0) {
+            return fileName.substring(lastDotIndex).toLowerCase();
+        }
+        return "";
+    }
+    
+    private boolean isValidFileName(String fileName) {
+        if (fileName == null || fileName.isEmpty()) {
+            return false;
+        }
+        if (fileName.contains("..") || fileName.contains("/") || fileName.contains("\\") || 
+            fileName.contains(":") || fileName.contains("*") || fileName.contains("?") ||
+            fileName.contains("\"") || fileName.contains("<") || fileName.contains(">") ||
+            fileName.contains("|")) {
+            return false;
+        }
+        return fileName.length() <= 255;
+    }
+    
+    private boolean isAllowedExtension(String extension) {
+        if (extension == null || extension.isEmpty()) {
+            return false;
+        }
+        String lowerExt = extension.toLowerCase();
+        for (String allowed : ALLOWED_EXTENSIONS) {
+            if (allowed.equals(lowerExt)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    private boolean isAllowedMimeType(String mimeType) {
+        if (mimeType == null || mimeType.isEmpty()) {
+            return true;
+        }
+        for (String allowed : ALLOWED_MIME_TYPES) {
+            if (allowed.equalsIgnoreCase(mimeType)) {
+                return true;
+            }
+        }
+        return false;
     }
     
     private void listResources(HttpServletRequest request, HttpServletResponse response) 

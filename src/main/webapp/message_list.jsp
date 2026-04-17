@@ -1,5 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
     pageContext.setAttribute("pageTitle", "站内消息");
     pageContext.setAttribute("activeNav", "message");
@@ -78,23 +80,27 @@
                                             <c:if test="${currentFolder == 'inbox'}">
                                                 <span>
                                                     <i class="bi bi-person me-1"></i>
-                                                    ${message.senderName}
+                                                    <c:out value="${message.senderName}" escapeXml="true" />
                                                 </span>
                                             </c:if>
                                             <c:if test="${currentFolder == 'sent'}">
                                                 <span>
                                                     <i class="bi bi-person me-1"></i>
-                                                    收件人：${message.receiverName}
+                                                    收件人：<c:out value="${message.receiverName}" escapeXml="true" />
                                                 </span>
                                             </c:if>
                                         </div>
-                                        <div class="mb-1">${message.subject}</div>
+                                        <div class="mb-1"><c:out value="${message.subject}" escapeXml="true" /></div>
                                         <div class="text-muted small text-truncate" style="max-width: 500px;">
-                                            ${message.content}
+                                            <c:out value="${message.content}" escapeXml="true" />
                                         </div>
                                     </div>
                                     <div class="ms-3 text-end">
-                                        <div class="text-muted small">${message.createdAt}</div>
+                                        <div class="text-muted small">
+                                            <c:if test="${not empty message.createdAt}">
+                                                <fmt:formatDate value="${message.createdAt}" pattern="yyyy-MM-dd HH:mm" />
+                                            </c:if>
+                                        </div>
                                     </div>
                                 </div>
                             </a>

@@ -1,5 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
     pageContext.setAttribute("pageTitle", "学生仪表盘");
     pageContext.setAttribute("activeNav", "dashboard");
@@ -95,13 +97,13 @@
                     <div class="col-md-6 col-lg-4 mb-4">
                         <div class="card h-100">
                             <div class="card-body">
-                                <h5 class="card-title">${course.name}</h5>
+                                <h5 class="card-title"><c:out value="${course.name}" escapeXml="true" /></h5>
                                 <p class="card-text text-muted small mb-2">
-                                    <i class="bi bi-person me-1"></i>授课教师：${course.teacherName}
+                                    <i class="bi bi-person me-1"></i>授课教师：<c:out value="${course.teacherName}" escapeXml="true" />
                                 </p>
                                 <p class="card-text text-muted small">
                                     <c:if test="${not empty course.description}">
-                                        ${course.description}
+                                        <c:out value="${course.description}" escapeXml="true" />
                                     </c:if>
                                     <c:if test="${empty course.description}">
                                         暂无描述
@@ -137,13 +139,13 @@
                     <div class="card h-100 border-primary border-opacity-25">
                         <div class="card-body">
                             <span class="badge bg-primary mb-2">可选</span>
-                            <h5 class="card-title">${course.name}</h5>
+                            <h5 class="card-title"><c:out value="${course.name}" escapeXml="true" /></h5>
                             <p class="card-text text-muted small mb-2">
-                                <i class="bi bi-person me-1"></i>授课教师：${course.teacherName}
+                                <i class="bi bi-person me-1"></i>授课教师：<c:out value="${course.teacherName}" escapeXml="true" />
                             </p>
                             <p class="card-text text-muted small">
                                 <c:if test="${not empty course.description}">
-                                    ${course.description}
+                                    <c:out value="${course.description}" escapeXml="true" />
                                 </c:if>
                                 <c:if test="${empty course.description}">
                                     暂无描述

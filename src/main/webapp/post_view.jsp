@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
     pageContext.setAttribute("pageTitle", "帖子详情");
     pageContext.setAttribute("activeNav", "post");
@@ -20,7 +21,7 @@
 
 <c:if test="${requestScope.error != null}">
     <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        ${requestScope.error}
+        <c:out value="${requestScope.error}" escapeXml="true" />
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 </c:if>
@@ -30,14 +31,19 @@
         <div class="card mb-4">
             <div class="card-header bg-white d-flex justify-content-between align-items-center">
                 <div>
-                    <h4 class="mb-1">${post.title}</h4>
+                    <h4 class="mb-1">
+                        <c:out value="${post.title}" escapeXml="true" />
+                    </h4>
                     <div class="text-muted small">
-                        <i class="bi bi-person me-1"></i>${post.authorName}
+                        <i class="bi bi-person me-1"></i><c:out value="${post.authorName}" escapeXml="true" />
                         &nbsp;&middot;&nbsp;
-                        <i class="bi bi-clock me-1"></i>${post.createdAt}
+                        <i class="bi bi-clock me-1"></i>
+                        <c:if test="${not empty post.createdAt}">
+                            <fmt:formatDate value="${post.createdAt}" pattern="yyyy-MM-dd HH:mm" />
+                        </c:if>
                         <c:if test="${not empty course}">
                             &nbsp;&middot;&nbsp;
-                            <i class="bi bi-book me-1"></i>${course.name}
+                            <i class="bi bi-book me-1"></i><c:out value="${course.name}" escapeXml="true" />
                         </c:if>
                     </div>
                 </div>
@@ -71,7 +77,9 @@
                     </div>
                 </c:if>
                 <c:if test="${!post.isBlocked}">
-                    <p class="card-text">${post.content}</p>
+                    <p class="card-text">
+                        <c:out value="${post.content}" escapeXml="true" />
+                    </p>
                 </c:if>
             </div>
         </div>
@@ -98,8 +106,14 @@
                                 <div class="d-flex justify-content-between align-items-start">
                                     <div class="flex-grow-1">
                                         <div class="d-flex align-items-center mb-2">
-                                            <strong>${reply.authorName}</strong>
-                                            <span class="text-muted small ms-2">${reply.createdAt}</span>
+                                            <strong>
+                                                <c:out value="${reply.authorName}" escapeXml="true" />
+                                            </strong>
+                                            <span class="text-muted small ms-2">
+                                                <c:if test="${not empty reply.createdAt}">
+                                                    <fmt:formatDate value="${reply.createdAt}" pattern="yyyy-MM-dd HH:mm" />
+                                                </c:if>
+                                            </span>
                                             <c:if test="${reply.isBlocked}">
                                                 <span class="badge bg-danger ms-2">已屏蔽</span>
                                             </c:if>
@@ -108,7 +122,9 @@
                                             <p class="text-muted mb-0">该回复已被屏蔽</p>
                                         </c:if>
                                         <c:if test="${!reply.isBlocked}">
-                                            <p class="mb-0">${reply.content}</p>
+                                            <p class="mb-0">
+                                                <c:out value="${reply.content}" escapeXml="true" />
+                                            </p>
                                         </c:if>
                                     </div>
                                     <c:if test="${user.isTeacher()}">
@@ -157,7 +173,7 @@
                         <input type="hidden" name="postId" value="${post.id}">
                         <div class="mb-3">
                             <textarea class="form-control" name="content" rows="3" 
-                                      placeholder="请输入您的回复内容..." required></textarea>
+                                      placeholder="请输入您的回复内容..." required maxlength="2000"></textarea>
                         </div>
                         <div class="d-flex justify-content-end">
                             <button type="submit" class="btn btn-primary">

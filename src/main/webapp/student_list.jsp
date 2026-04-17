@@ -1,5 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
     pageContext.setAttribute("pageTitle", "学生管理");
     pageContext.setAttribute("activeNav", "student");
@@ -47,13 +49,13 @@
                                 <td>
                                     <div class="d-flex align-items-center">
                                         <i class="bi bi-person-circle me-2 text-secondary" style="font-size: 1.5rem;"></i>
-                                        <strong>${student.username}</strong>
+                                        <strong><c:out value="${student.username}" escapeXml="true" /></strong>
                                     </div>
                                 </td>
-                                <td>${student.name}</td>
+                                <td><c:out value="${student.name}" escapeXml="true" /></td>
                                 <td>
                                     <c:if test="${not empty student.email}">
-                                        ${student.email}
+                                        <c:out value="${student.email}" escapeXml="true" />
                                     </c:if>
                                     <c:if test="${empty student.email}">
                                         <span class="text-muted">-</span>
@@ -69,7 +71,7 @@
                                 </td>
                                 <td class="text-muted small">
                                     <c:if test="${not empty student.createdAt}">
-                                        ${student.createdAt}
+                                        <fmt:formatDate value="${student.createdAt}" pattern="yyyy-MM-dd HH:mm" />
                                     </c:if>
                                     <c:if test="${empty student.createdAt}">
                                         -

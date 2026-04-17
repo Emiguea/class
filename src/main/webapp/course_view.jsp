@@ -1,5 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%
     pageContext.setAttribute("pageTitle", "课程详情");
     pageContext.setAttribute("activeNav", "course");
@@ -11,7 +13,7 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/dashboard">仪表盘</a></li>
-                <li class="breadcrumb-item active">${course.name}</li>
+                <li class="breadcrumb-item active"><c:out value="${course.name}" escapeXml="true" /></li>
             </ol>
         </nav>
     </div>
@@ -21,13 +23,13 @@
     <div class="col-md-12">
         <div class="card bg-primary text-white">
             <div class="card-body">
-                <h3 class="card-title">${course.name}</h3>
+                <h3 class="card-title"><c:out value="${course.name}" escapeXml="true" /></h3>
                 <p class="card-text mb-2">
-                    <i class="bi bi-person me-2"></i>授课教师：${course.teacherName}
+                    <i class="bi bi-person me-2"></i>授课教师：<c:out value="${course.teacherName}" escapeXml="true" />
                 </p>
                 <p class="card-text mb-0">
                     <c:if test="${not empty course.description}">
-                        ${course.description}
+                        <c:out value="${course.description}" escapeXml="true" />
                     </c:if>
                     <c:if test="${empty course.description}">
                         暂无课程描述
