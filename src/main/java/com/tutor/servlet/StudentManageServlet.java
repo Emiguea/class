@@ -34,12 +34,30 @@ public class StudentManageServlet extends HttpServlet {
             return;
         }
         
+        listStudents(request, response);
+    }
+    
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        if (session == null || session.getAttribute("user") == null) {
+            response.sendRedirect(request.getContextPath() + "/login");
+            return;
+        }
+        
+        User user = (User) session.getAttribute("user");
+        if (!user.isTeacher()) {
+            response.sendRedirect(request.getContextPath() + "/dashboard");
+            return;
+        }
+        
         String action = request.getParameter("action");
         
         if ("mute".equals(action)) {
-            muteStudent(request, response);
+            toggleMute(request, response, true);
         } else if ("unmute".equals(action)) {
-            unmuteStudent(request, response);
+            toggleMute(request, response, false);
         } else {
             listStudents(request, response);
         }
@@ -52,7 +70,7 @@ public class StudentManageServlet extends HttpServlet {
         request.getRequestDispatcher("/student_list.jsp").forward(request, response);
     }
     
-    private void muteStudent(HttpServletRequest request, HttpServletResponse response) 
+    private void toggleMute(HttpServletRequest request, HttpServletResponse response, boolean isMuted) 
             throws ServletException, IOException {
         String studentIdParam = request.getParameter("id");
         if (studentIdParam == null || studentIdParam.trim().isEmpty()) {
@@ -65,29 +83,7 @@ public class StudentManageServlet extends HttpServlet {
             User student = userDAO.findById(studentId);
             
             if (student != null && student.isStudent()) {
-                userDAO.setMuted(studentId, true);
-            }
-            response.sendRedirect(request.getContextPath() + "/student");
-            
-        } catch (NumberFormatException e) {
-            listStudents(request, response);
-        }
-    }
-    
-    private void unmuteStudent(HttpServletRequest request, HttpServletResponse response) 
-            throws ServletException, IOException {
-        String studentIdParam = request.getParameter("id");
-        if (studentIdParam == null || studentIdParam.trim().isEmpty()) {
-            listStudents(request, response);
-            return;
-        }
-        
-        try {
-            Integer studentId = Integer.parseInt(studentIdParam);
-            User student = userDAO.findById(studentId);
-            
-            if (student != null && student.isStudent()) {
-                userDAO.setMuted(studentId, false);
+                userDAO.setMuted(studentId, isMuted);
             }
             response.sendRedirect(request.getContextPath() + "/student");
             

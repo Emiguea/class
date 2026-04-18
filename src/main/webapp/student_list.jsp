@@ -79,18 +79,24 @@
                                 </td>
                                 <td>
                                     <c:if test="${student.isMuted}">
-                                        <a href="${pageContext.request.contextPath}/student?action=unmute&id=${student.id}" 
-                                           class="btn btn-sm btn-outline-success"
-                                           onclick="return confirm('确定要解除此学生的禁言吗？');">
-                                            <i class="bi bi-check-circle me-1"></i>解禁
-                                        </a>
+                                        <form action="${pageContext.request.contextPath}/student" method="post" class="d-inline">
+                                            <input type="hidden" name="action" value="unmute">
+                                            <input type="hidden" name="id" value="${student.id}">
+                                            <button type="submit" class="btn btn-sm btn-outline-success"
+                                                    onclick="return confirm('确定要解除此学生的禁言吗？');">
+                                                <i class="bi bi-check-circle me-1"></i>解禁
+                                            </button>
+                                        </form>
                                     </c:if>
                                     <c:if test="${!student.isMuted}">
-                                        <a href="${pageContext.request.contextPath}/student?action=mute&id=${student.id}" 
-                                           class="btn btn-sm btn-outline-danger"
-                                           onclick="return confirm('确定要禁言此学生吗？禁言后该学生将无法发布帖子和回复。');">
-                                            <i class="bi bi-slash-circle me-1"></i>禁言
-                                        </a>
+                                        <form action="${pageContext.request.contextPath}/student" method="post" class="d-inline">
+                                            <input type="hidden" name="action" value="mute">
+                                            <input type="hidden" name="id" value="${student.id}">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                    onclick="return confirm('确定要禁言此学生吗？禁言后该学生将无法发布帖子和回复。');">
+                                                <i class="bi bi-slash-circle me-1"></i>禁言
+                                            </button>
+                                        </form>
                                     </c:if>
                                 </td>
                             </tr>
