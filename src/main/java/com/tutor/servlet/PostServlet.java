@@ -49,12 +49,6 @@ public class PostServlet extends HttpServlet {
             case "create":
                 showCreateForm(request, response);
                 break;
-            case "block":
-                blockPost(request, response);
-                break;
-            case "unblock":
-                unblockPost(request, response);
-                break;
             default:
                 listPosts(request, response);
                 break;
@@ -85,6 +79,16 @@ public class PostServlet extends HttpServlet {
         
         if ("unblockReply".equals(action)) {
             unblockReply(request, response);
+            return;
+        }
+        
+        if ("block".equals(action)) {
+            blockPost(request, response);
+            return;
+        }
+        
+        if ("unblock".equals(action)) {
+            unblockPost(request, response);
             return;
         }
         

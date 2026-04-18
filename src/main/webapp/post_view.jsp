@@ -53,18 +53,24 @@
                     </c:if>
                     <c:if test="${user.isTeacher()}">
                         <c:if test="${!post.isBlocked}">
-                            <a href="${pageContext.request.contextPath}/post?action=block&id=${post.id}" 
-                               class="btn btn-sm btn-outline-danger"
-                               onclick="return confirm('确定要屏蔽这个帖子吗？');">
-                                <i class="bi bi-slash-circle me-1"></i>屏蔽
-                            </a>
+                            <form action="${pageContext.request.contextPath}/post" method="post" class="d-inline">
+                                <input type="hidden" name="action" value="block">
+                                <input type="hidden" name="id" value="${post.id}">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('确定要屏蔽这个帖子吗？');">
+                                    <i class="bi bi-slash-circle me-1"></i>屏蔽
+                                </button>
+                            </form>
                         </c:if>
                         <c:if test="${post.isBlocked}">
-                            <a href="${pageContext.request.contextPath}/post?action=unblock&id=${post.id}" 
-                               class="btn btn-sm btn-outline-success"
-                               onclick="return confirm('确定要取消屏蔽这个帖子吗？');">
-                                <i class="bi bi-check-circle me-1"></i>取消屏蔽
-                            </a>
+                            <form action="${pageContext.request.contextPath}/post" method="post" class="d-inline">
+                                <input type="hidden" name="action" value="unblock">
+                                <input type="hidden" name="id" value="${post.id}">
+                                <button type="submit" class="btn btn-sm btn-outline-success"
+                                        onclick="return confirm('确定要取消屏蔽这个帖子吗？');">
+                                    <i class="bi bi-check-circle me-1"></i>取消屏蔽
+                                </button>
+                            </form>
                         </c:if>
                     </c:if>
                 </div>
